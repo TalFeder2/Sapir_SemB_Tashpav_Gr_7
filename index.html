@@ -125,7 +125,7 @@
 
     // מבנה יום לימודים מקוון (התחלה 9:00)
     const onlineCourses = [
-      { lecturer: "פרוש' ליאת שטייר לבני", course: "דינמיקות של זיכרון: הנצחה והשכחה", time: "10:30–9:00",  break: "11:00–10:30", zoom: "https://sapir.zoom.us/j/9815624469" },
+      { lecturer: "פרופ' ליאת שטייר לבני", course: "דינמיקות של זיכרון: הנצחה והשכחה", time: "10:30–9:00",  break: "11:00–10:30", zoom: "https://sapir.zoom.us/j/9815624469" },
       { lecturer: 'ד"ר טל פדר',            course: "מחקר בניהול ומדיניות תרבות",        time: "12:30–11:00", break: "13:15–12:30", zoom: "https://sapir.zoom.us/j/87555729727" },
       { lecturer: "פרופ' עמרי הרצוג",       course: "תרבות בלא נחת",                      time: "16:15–13:15", break: "16:45–16:15", zoom: "https://sapir.zoom.us/j/83489586532" },
       { lecturer: "גב' מיכל דיין",          course: "המעבדה לתרבות",                      time: "19:45–16:45", break: "",           zoom: "" },
@@ -205,7 +205,7 @@
             card.innerHTML = `
               <div class="lecturer">${c.lecturer}</div>
               <div class="course">${c.course}</div>
-              ${c.time ? `<div class="time">עמן שעור: ${c.time}</div>` : ""}
+              ${c.time ? `<div class="time">זמן שיעור: ${c.time}</div>` : ""}
               ${isPhysical ? `<div class="room-info">מיקום: ${c.room || ROOM}</div>` : ""}
               ${c.break ? `<div><span class="break">${c.break} :הפסקה</span></div>` : ""}
               ${!isPhysical ? (c.zoom ? `<a class="btn" href="${c.zoom}" target="_blank">⤴︎ כניסה לזום</a>` : `<div class="zoom-tbd">קישור זום יתפרסם בהמשך</div>`) : ""}
@@ -224,7 +224,7 @@
         card.innerHTML = `
           <div class="lecturer">${cls.lecturer}</div>
           <div class="course">${cls.course}</div>
-          ${cls.time ? `<div class="time">עמן שיעור: ${cls.time}</div>` : `<div class="tbd">שעות יתפרסמו בהמשך</div>`}
+          ${cls.time ? `<div class="time">זמן שיעור: ${cls.time}</div>` : `<div class="tbd">שעות יתפרסמו בהמשך</div>`}
           ${isPhysical ? `<div class="room-info">מיקום: ${cls.room || ROOM}</div>` : ""}
           ${cls.break ? `<div><span class="break">${cls.break} :הפסקה</span></div>` : ""}
           ${!isPhysical ? (cls.zoom ? `<a class="btn" href="${cls.zoom}" target="_blank">⤴︎ כניסה לזום</a>` : `<div class="zoom-tbd">קישור זום יתפרסם בהמשך</div>`) : ""}
