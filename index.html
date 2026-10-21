@@ -94,7 +94,7 @@
       { day: 28, month: "אוקטובר", year: 2026, type: "לימודים מקוונים",  note: "שבוע 2 · אירוע מיפויים (מקוון)",
         customCards: [
           { type: "class", lecturer: "פרופ' ליאת שטייר לבני", course: "דינמיקות של זיכרון: הנצחה והשכחה", time: "10:30–9:00", break: "11:00–10:30", zoom: "https://sapir.zoom.us/j/9815624469" },
-          { type: "class", lecturer: "פרופ' עמרי הרצוג", course: "תרבות בלא נחת", time: "14:00–11:00", break: "14:30–14:00", zoom: "https://sapir.zoom.us/j/83489586532" },
+          { type: "class", lecturer: "פרופ' עמרי הרצוג", course: "תרבות בלא נחת", time: "13:45–11:00", break: "14:30–13:45", zoom: "https://sapir.zoom.us/j/83489586532" },
           { type: "event", title: "אירוע מיפויים", time: "19:45–14:30" },
         ] },
       { day: 4,  month: "נובמבר",  year: 2026, type: "לימודים מקוונים",  note: "שבוע 3" },
@@ -109,7 +109,13 @@
       { day: 25, month: "נובמבר",  year: 2026, type: "לימודים מקוונים",  note: "שבוע 6" },
       { day: 2,  month: "דצמבר",   year: 2026, type: "לימודים מקוונים",  note: "שבוע 7" },
       { day: 9,  month: "דצמבר",   year: 2026, type: "לימודים מקוונים",  note: "שבוע 8" },
-      { day: 16, month: "דצמבר",   year: 2026, type: "יום לימודים פיזי", note: "שבוע 9" },
+      { day: 16, month: "דצמבר",   year: 2026, type: "יום לימודים פיזי", note: "שבוע 9 · שיעור טל מקוצר ב-15 דק'",
+        customCards: [
+          { type: "class", lecturer: "פרופ' ליאת שטייר לבני", course: "דינמיקות של זיכרון: הנצחה והשכחה", time: "11:15–10:00", break: "11:45–11:15" },
+          { type: "class", lecturer: 'ד"ר טל פדר', course: "מחקר בניהול ומדיניות תרבות", time: "12:45–11:45", break: "13:30–12:45" },
+          { type: "class", lecturer: "פרופ' עמרי הרצוג", course: "תרבות בלא נחת", time: "16:15–13:30", break: "16:45–16:15" },
+          { type: "class", lecturer: "גב' מיכל דיין", course: "המעבדה לתרבות", time: "19:00–16:45", break: "" },
+        ] },
       { day: 23, month: "דצמבר",   year: 2026, type: "לימודים מקוונים",  note: "שבוע 10" },
       { day: 30, month: "דצמבר",   year: 2026, type: "לימודים מקוונים",  note: "שבוע 11" },
       { day: 6,  month: "ינואר",   year: 2027, type: "לימודים מקוונים",  note: "שבוע 12" },
@@ -119,7 +125,7 @@
 
     // מבנה יום לימודים מקוון (התחלה 9:00)
     const onlineCourses = [
-      { lecturer: "פרופ' ליאת שטייר לבני", course: "דינמיקות של זיכרון: הנצחה והשכחה", time: "10:30–9:00",  break: "11:00–10:30", zoom: "https://sapir.zoom.us/j/9815624469" },
+      { lecturer: "פרוש' ליאת שטייר לבני", course: "דינמיקות של זיכרון: הנצחה והשכחה", time: "10:30–9:00",  break: "11:00–10:30", zoom: "https://sapir.zoom.us/j/9815624469" },
       { lecturer: 'ד"ר טל פדר',            course: "מחקר בניהול ומדיניות תרבות",        time: "12:30–11:00", break: "13:15–12:30", zoom: "https://sapir.zoom.us/j/87555729727" },
       { lecturer: "פרופ' עמרי הרצוג",       course: "תרבות בלא נחת",                      time: "16:15–13:15", break: "16:45–16:15", zoom: "https://sapir.zoom.us/j/83489586532" },
       { lecturer: "גב' מיכל דיין",          course: "המעבדה לתרבות",                      time: "19:45–16:45", break: "",           zoom: "" },
@@ -142,7 +148,7 @@
       return d;
     }
 
-    // ברירת מחדל: המפגש הקרוב ביותר מהיום והלאה (אחרת – המפגש הראשון)
+    // ברירת מחדל: המפגש הקרוב ביותר מהיום והלאה (אחרת – המפגשהראשון)
     function findInitialView(){
       const today = new Date();
       today.setHours(0,0,0,0);
@@ -186,7 +192,7 @@
 
       const isPhysical = match.type.includes("פיזי");
 
-      // ימים עם לו"ז מיוחד חד-פעמי
+      // ימים עם לב"ז מיוחד חד-פעמי
       if (match.customCards) {
         match.customCards.forEach(c => {
           const card = document.createElement("article");
@@ -199,7 +205,7 @@
             card.innerHTML = `
               <div class="lecturer">${c.lecturer}</div>
               <div class="course">${c.course}</div>
-              ${c.time ? `<div class="time">זמן שיעור: ${c.time}</div>` : ""}
+              ${c.time ? `<div class="time">עמן שעור: ${c.time}</div>` : ""}
               ${isPhysical ? `<div class="room-info">מיקום: ${c.room || ROOM}</div>` : ""}
               ${c.break ? `<div><span class="break">${c.break} :הפסקה</span></div>` : ""}
               ${!isPhysical ? (c.zoom ? `<a class="btn" href="${c.zoom}" target="_blank">⤴︎ כניסה לזום</a>` : `<div class="zoom-tbd">קישור זום יתפרסם בהמשך</div>`) : ""}
@@ -218,7 +224,7 @@
         card.innerHTML = `
           <div class="lecturer">${cls.lecturer}</div>
           <div class="course">${cls.course}</div>
-          ${cls.time ? `<div class="time">זמן שיעור: ${cls.time}</div>` : `<div class="tbd">שעות יתפרסמו בהמשך</div>`}
+          ${cls.time ? `<div class="time">עמן שיעור: ${cls.time}</div>` : `<div class="tbd">שעות יתפרסמו בהמשך</div>`}
           ${isPhysical ? `<div class="room-info">מיקום: ${cls.room || ROOM}</div>` : ""}
           ${cls.break ? `<div><span class="break">${cls.break} :הפסקה</span></div>` : ""}
           ${!isPhysical ? (cls.zoom ? `<a class="btn" href="${cls.zoom}" target="_blank">⤴︎ כניסה לזום</a>` : `<div class="zoom-tbd">קישור זום יתפרסם בהמשך</div>`) : ""}
